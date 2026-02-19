@@ -6,6 +6,10 @@
 * Date: 2026-02-15
 * Github: https://github.com/oktatrefakt/
 * Licenc: MIT
+
+* Refaktored by: Hanák Renáta
+* Date: 2026-02-19
+* Class: Szoft2/N
 */
 
 package com.example;
@@ -15,28 +19,25 @@ import java.io.IOException;
 import java.nio.charset.Charset;
 import java.time.LocalDate;
 
-/* Az osztály neve: Tame */
 public class Tame {
-    /* Ez egy fájlkezelő osztály. Úgy lett megírva, hogy
-    elfogadja a paraméterként egy szöveg. Potosabban a
-    benne lévő csa metóuds fogadja a paramétert.
-    Jelenleg nincs ellenőrzés, hogy megfelel-e a szöveg.
-    Talán nem is lesz, ez még a jövő titka. */
-    public static void csa(String d) {
-        //Itt fogadjuk a paramétert a d változóban
+    public static void writeFile(String treasure) {
         try {
-            FileWriter fileWriter = new FileWriter("adat.txt", Charset.forName("utf-8"), true);
-            //Kettőspontot írunk a szövegben szeparátornak
-            fileWriter.write(d + ":");
-            //Dátumot is kiírunk
-            LocalDate now = LocalDate.now();
-            fileWriter.write(now.toString() + "\n");
-            //Bezárjuk a fájl. Ezt mindig kell.
-            fileWriter.close();
-        } catch (IOException e) {  // catch ág kezdete
-            //A catch ág hiba esetén
+            tryWriteFile(treasure);
+        } catch (IOException e) {
             System.err.println(e.getMessage());
-        }//catch vége
-        
+        }
+    }
+
+    private static void tryWriteFile(String treasure) throws IOException {
+        FileWriter fileWriter = new FileWriter(
+            "adat.txt",
+            Charset.forName("utf-8"),
+            true
+        );
+
+        fileWriter.write(treasure + ":");
+        LocalDate now = LocalDate.now();
+        fileWriter.write(now.toString() + "\n");
+        fileWriter.close();
     }
 }
